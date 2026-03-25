@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Témoignages — Cours de Réseau Informatique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #ffffff;
+      --off:     #f5f3f7;
+      --light-v: #e8e0f5;
+      --violet:  #7c4dbe;
+      --violet2: #5b32a0;
+      --dark:    #1a1224;
+      --mid:     #3b2a5a;
+      --grey:    #9e8fbf;
+      --accent:  #c4a8f5;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 100px;
+      overflow: hidden;
+    }
+
+    /* Fond décoratif */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 20%, rgba(124,77,190,0.35) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(91,50,160,0.3) 0%, transparent 60%),
+        linear-gradient(160deg, #1a1224 0%, #0e0b18 100%);
+      z-index: 0;
+    }
+    .dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(196,168,245,0.12) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .tag {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(196,168,245,0.1);
+      border: 1px solid rgba(196,168,245,0.25);
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: var(--grey);
+      font-weight: 300;
+      max-width: 460px;
+      margin-inline: auto;
+      line-height: 1.6;
+    }
+
+    /* ── CAROUSEL ── */
+    .carousel-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .track-outer {
+      overflow: hidden;
+      border-radius: 20px;
+    }
+    .track {
+      display: flex;
+      transition: transform .55s cubic-bezier(.77,0,.175,1);
+      will-change: transform;
+    }
+
+    .card {
+      flex: 0 0 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(196,168,245,0.15);
+      border-radius: 20px;
+      padding: 44px 48px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .card::before {
+      content: '\201C';
+      font-family: 'Syne', sans-serif;
+      font-size: 100px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--violet);
+      opacity: .25;
+      position: absolute;
+      top: 12px;
+      left: 28px;
+    }
+
+    .card-text {
+      font-size: clamp(.95rem, 2vw, 1.08rem);
+      line-height: 1.7;
+      color: rgba(255,255,255,0.88);
+      font-weight: 300;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      flex-shrink: 0;
+    }
+    .author-info {
+      line-height: 1.3;
+    }
+    .author-name {
+      font-family: 'Syne', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .04em;
+    }
+    .author-label {
+      font-size: .72rem;
+      color: var(--grey);
+    }
+
+    /* ── CONTROLS ── */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 34px;
+    }
+    .btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(124,77,190,0.15);
+      border: 1px solid rgba(124,77,190,0.4);
+      color: var(--accent);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, transform .15s;
+    }
+    .btn:hover { background: rgba(124,77,190,0.4); transform: scale(1.07); }
+    .btn:active { transform: scale(.96); }
+
+    .dots-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: background .25s, width .25s;
+    }
+    .dot.active {
+      background: var(--violet);
+      width: 22px;
+      border-radius: 4px;
+    }
+
+    /* ── COUNTER ── */
+    .counter {
+      font-family: 'Syne', sans-serif;
+      font-size: .78rem;
+      color: var(--grey);
+      letter-spacing: .08em;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .counter strong { color: var(--accent); }
+
+    /* ── PROGRESS BAR ── */
+    .progress {
+      width: 100%;
+      height: 2px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--violet), var(--accent));
+      border-radius: 2px;
+      transition: width .55s cubic-bezier(.77,0,.175,1);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .card { padding: 32px 24px; }
+      .card::before { font-size: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="dots"></div>
+
+  <div class="header">
+    <div class="tag">📡 Cours de Réseau Informatique</div>
+    <h1>Ce que disent<br/><span>nos étudiants</span></h1>
+    <p class="subtitle">Recueil authentique des témoignages collectés auprès des apprenants sur le déroulement du cours.</p>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="track-outer">
+      <div class="track" id="track"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="prev" aria-label="Précédent">&#8592;</button>
+      <div class="dots-nav" id="dotsNav"></div>
+      <button class="btn" id="next" aria-label="Suivant">&#8594;</button>
+    </div>
+
+    <div class="counter">
+      Témoignage <strong id="cur">1</strong> sur <strong id="total"></strong>
+    </div>
+    <div class="progress">
+      <div class="progress-fill" id="fill"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const testimonials = [
+    "Pour moi le cours se déroule comme ça doit. Mais nous ne progressons pas à cause de nos sales comportements. Vous dispensez correctement le cours.",
+    "On est pas concentré. Moi personnellement je comprends rien du cours. Si on peut avoir les anciennes épreuves pour nous entraîner.",
+    "Le cours est bien fait même si moi je ne comprends rien, or que moi je ne comprends rien.",
+    "Bonjour monsieur, pour cette évaluation sur notre manière de procéder, je dirai juste que dans l'ensemble tout se passe bien. Vous nous permettez d'aller chercher les réponses, de faire des études sur des notions qui nous seront serviables. Vous nous mettez en méthode de chercheur. Le seul problème serait le temps et si vous pouvez nous donner des conseils de comment gérer votre matière et les autres, ce serait bon.",
+    "Moi je veux que vous revenez sur l'introduction Réseau juste sur quelques notions.",
+    "En ce qui concerne le déroulement du cours il faut revoir la méthode imposée et supprimer le signal. Revoir la façon de faire le cours.",
+    "Selon moi vous devez faire le résumé des choses essentielles que l'on doit garder pour assurer en réseau et éviter de remettre à demain les projets que vous avez prévu, et appliquer les sanctions dans la norme.",
+    "Par rapport au déroulement des cours moi je crois que tout se déroule bien. L'ambiance est bonne et la façon dont le prof explique est énormément suffisant.",
+    "Le cours de réseau se déroule bien en général grâce aux explications du prof. Cependant j'ai toujours des zones d'ombres, surtout le cours concernant les protocoles, les normes qui les régissent, leurs avantages et inconvénients.",
+    "Moi j'ai remarqué que le prof explique le cours mais certains ont du mal à comprendre à cause des explications. Aussi il fait plus de moins que de plus sur les notes.",
+    "Je trouve que le cours se passe à merveille, juste que je trouve qu'il n'y a pas trop d'explication approfondie et concernant les TD et les exercices ça ne se déroule pas bien. Ce que je veux c'est que la dernière séance du samedi on fasse une bonne révision avant le devoir.",
+    "Franchement le cours ça ennuie parfois. Il arrive des fois que personnellement je ne comprends rien, en plus comme on n'a pas un bon support de cours c'est difficile d'apprendre. Le prof qui nous garde les samedis lui au moins explique mieux.",
+    "Moi si j'ai pas un cahier de cours dans lequel il faut noter, j'arrive pas à garder les trucs dans la tête. J'aimerais bien que vous donniez le temps pour noter les cours dans le cahier, ce qui me servira de révision pendant la composition.",
+    "Moi je voulais que quand nous démarrons le cours on le fasse bien car nous n'avons pas beaucoup de temps à passer ensemble. Nous parlons trop et ça dépasse trop. J'aime le réseau mais il faut de rigueur. Vous êtes bon monsieur et moi je veux gagner plus chez vous.",
+    "Le cours se passe pas mal. Je veux que lorsqu'on fait le cours vous donniez des exercices QCM qu'on traite dans la salle pendant 5 min au moins pour la consolidation après chaque notion. De plus les exercices de maison doivent comporter non seulement des exercices de recherche mais aussi des exercices d'approfondissement, et nous avons besoin de supports de cours numériques.",
+    "Le cours se passe bien mais j'aurais aimé qu'on fasse des séances d'exercice.",
+    "Tout va bien.",
+    "Au début de votre cours tout se passait bien et j'avais bien compris. Mais depuis quelques jours je comprends plus comme avant et j'aimerais que vous redoublerez d'efforts pour ceux qui ne comprennent pas vite. Merci monsieur, et aussi on est un peu bavards.",
+    "Concernant le cours de réseau, j'ai eu beaucoup de connaissances mais j'aimerais en savoir plus sur les protocoles, l'adressage et les technologies des switches. Dans l'ensemble le cours se passe bien.",
+    "J'aimerais que le professeur explique bien le cours avec des détails et même des exemples.",
+    "Je trouve que vos explications sont flexibles. Seulement il y a trop de distraction au cours, vous tolérez un peu trop la pagaille et les bavardages, ce qui fait que ceux qui ne sont pas habitués à ce genre de désordre ont du mal à suivre. À un moment donné j'ai tendance à croire que c'est vous-même qui animez. Vous êtes trop amical ce qui fait qu'aucune personne ne prend vraiment au sérieux vos observations.",
+    "J'aimerais que vous fassiez des explications très claires avec des termes faciles pour une meilleure compréhension. Des exercices de pratique et des exemples de cas concrets de la vie active.",
+    "Moi je vois que le cours se déroule très bien mais il y a trop de bavardage et il manque un peu d'explication.",
+    "Personnellement je ne comprends pas pourquoi vous punissez les personnes qui viennent à 8h alors que le cours commence véritablement à 8h et non à 7h30.",
+    "Repousser le délai des exposés après les devoirs.",
+    "Le cours est captivant.",
+    "Le cours se passe très bien. La méthode du prof est organisée, cela nous permet d'améliorer nos compétences sur le plan technique comme la prise de parole en public.",
+    "Moi j'ai aimé l'allure du cours.",
+    "Monsieur, à vrai dire je n'ai rien contre vous."
+  ];
+
+  const track = document.getElementById('track');
+  const dotsNav = document.getElementById('dotsNav');
+  const curEl = document.getElementById('cur');
+  const totalEl = document.getElementById('total');
+  const fill = document.getElementById('fill');
+
+  let current = 0;
+  const n = testimonials.length;
+  totalEl.textContent = n;
+
+  // Build cards
+  testimonials.forEach((t, i) => {
+    const initials = String.fromCharCode(65 + (i % 26));
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <p class="card-text">${t}</p>
+      <div class="card-footer">
+        <div class="avatar">${initials}</div>
+        <div class="author-info">
+          <div class="author-name">Étudiant ${i + 1}</div>
+          <div class="author-label">Cours de Réseau Informatique</div>
+        </div>
+      </div>
+    `;
+    track.appendChild(card);
+  });
+
+  // Build dots (max 8 visible)
+  const maxDots = Math.min(n, 8);
+  for (let i = 0; i < maxDots; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(Math.round(i * (n - 1) / (maxDots - 1))));
+    dotsNav.appendChild(d);
+  }
+
+  function goTo(idx) {
+    current = (idx + n) % n;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    curEl.textContent = current + 1;
+    fill.style.width = `${((current + 1) / n) * 100}%`;
+    // Update dots
+    const dots = dotsNav.querySelectorAll('.dot');
+    const activeDot = Math.round(current / (n - 1) * (maxDots - 1));
+    dots.forEach((d, i) => d.classList.toggle('active', i === activeDot));
+  }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+
+  // Touch swipe
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+  });
+
+  // Auto-play
+  let timer = setInterval(() => goTo(current + 1), 5000);
+  track.addEventListener('mouseenter', () => clearInterval(timer));
+  track.addEventListener('mouseleave', () => { timer = setInterval(() => goTo(current + 1), 5000); });
+
+  // Init fill
+  fill.style.width = `${(1 / n) * 100}%`;
+</script>
+
+</body>
+</html>
